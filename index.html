@@ -111,12 +111,6 @@
     @keyframes slideIn { from { transform: translateY(-20px) scale(0.95); opacity: 0; filter: blur(4px); } to { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); } }
     @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
     @keyframes modalPop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes gentleSnow {
-      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-      20% { opacity: 0.75; }
-      80% { opacity: 0.75; }
-      100% { transform: translateY(340px) translateX(18px); opacity: 0; }
-    }
 
     #customConfirmModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 2500; }
     .confirm-card { background: var(--card-bg); padding: 2rem; border-radius: 20px; max-width: 400px; width: 90%; text-align: center; animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -157,16 +151,7 @@
       white-space: nowrap;
     }
 
-    .hero { text-align: center; padding: 4rem 1.5rem 1.5rem; max-width: 900px; margin: 0 auto; position: relative; overflow: hidden; }
-    .snow-container { position: absolute; top: 0; left: 0; width: 100%; height: 360px; pointer-events: none; overflow: hidden; z-index: 1; }
-    .snowflake {
-      position: absolute;
-      top: -10px;
-      color: var(--accent-gold);
-      opacity: 0.35;
-      font-size: 0.95rem;
-      animation: gentleSnow linear infinite;
-    }
+    .hero { text-align: center; padding: 4rem 1.5rem 1.5rem; max-width: 900px; margin: 0 auto; position: relative; }
     .hero-content-wrap { position: relative; z-index: 2; }
     .hero-subtitle { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.75rem; }
     .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 400; color: var(--accent-brown); line-height: 1.15; margin-bottom: 1rem; }
@@ -174,6 +159,54 @@
     .hero-img-wrapper { width: 100%; max-width: 550px; height: 550px; margin: 2rem auto 0; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1); position: relative; }
     .hero-img-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease; }
     .hero-img-wrapper:hover img { transform: scale(1.02); }
+
+    /* December 1st Menu Drop Live Countdown Banner */
+    #christmasDropCountdownBanner {
+      max-width: 1000px;
+      margin: 2.5rem auto 1rem;
+      background: linear-gradient(135deg, var(--accent-gold), #681924);
+      color: #FAF6F2;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(139, 38, 53, 0.22);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .drop-timer-grid {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .drop-time-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 64px;
+      text-align: center;
+    }
+    .drop-time-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+    .drop-time-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.85;
+    }
+
+    /* Holiday-locked elements hidden until Dec 1, 2026 */
+    .christmas-locked {
+      display: none;
+    }
 
     /* Weekly Holiday Feature Banner */
     .weekly-feature-banner {
@@ -611,6 +644,11 @@
         width: 42px;
         height: 42px;
       }
+
+      .drop-timer-grid {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -649,6 +687,9 @@
   <header>
     <a href="#" class="brand-logo">Sally's Sweets</a>
     <nav>
+      <div class="nav-countdown-pill" id="navMenuCountdownPill" title="Countdown to December 1st Menu Drop">
+        🎁 Dec 1 Drop: <strong id="navDaysToMenu">0</strong>d
+      </div>
       <div class="nav-countdown-pill" title="Countdown to Christmas Day">
         🎄 Christmas: <strong id="daysToChristmas">0</strong>d
       </div>
@@ -671,15 +712,6 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="snow-container" aria-hidden="true">
-      <span class="snowflake" style="left: 10%; animation-duration: 9s; animation-delay: 0s;">❄</span>
-      <span class="snowflake" style="left: 25%; animation-duration: 11s; animation-delay: 2s;">✦</span>
-      <span class="snowflake" style="left: 42%; animation-duration: 8.5s; animation-delay: 1s;">❄</span>
-      <span class="snowflake" style="left: 60%; animation-duration: 12s; animation-delay: 3s;">✦</span>
-      <span class="snowflake" style="left: 78%; animation-duration: 9.5s; animation-delay: 0.5s;">❄</span>
-      <span class="snowflake" style="left: 90%; animation-duration: 10.5s; animation-delay: 2.5s;">✦</span>
-    </div>
-
     <div class="hero-content-wrap">
       <div class="hero-subtitle reveal-on-scroll" style="color: var(--accent-brown); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; text-transform: none; letter-spacing: 0;">
         "A prescription for happiness." <br>
@@ -695,12 +727,39 @@
     </div>
   </section>
 
-  <!-- WEEKLY HOLIDAY FEATURE BANNER -->
-  <div class="weekly-feature-banner reveal-on-scroll">
+  <!-- LIVE COUNTDOWN BANNER TO DECEMBER 1ST CHRISTMAS MENU UNLOCK -->
+  <div id="christmasDropCountdownBanner" class="reveal-on-scroll">
+    <div>
+      <span class="weekly-badge" style="background: rgba(255,255,255,0.2);">⏳ Coming December 1st</span>
+      <h3 class="weekly-title">Christmas Menu Drop Countdown</h3>
+      <p class="weekly-desc" style="color: #F6E6E8;">Our limited-edition Christmas bakes unlock automatically right here when the timer hits zero!</p>
+    </div>
+    <div class="drop-timer-grid">
+      <div class="drop-time-box">
+        <span class="drop-time-num" id="dropDays">00</span>
+        <span class="drop-time-label">Days</span>
+      </div>
+      <div class="drop-time-box">
+        <span class="drop-time-num" id="dropHours">00</span>
+        <span class="drop-time-label">Hours</span>
+      </div>
+      <div class="drop-time-box">
+        <span class="drop-time-num" id="dropMinutes">00</span>
+        <span class="drop-time-label">Mins</span>
+      </div>
+      <div class="drop-time-box">
+        <span class="drop-time-num" id="dropSeconds">00</span>
+        <span class="drop-time-label">Secs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY HOLIDAY FEATURE BANNER (Unlocks Dec 1) -->
+  <div class="weekly-feature-banner christmas-locked reveal-on-scroll">
     <div>
       <span class="weekly-badge">🎄 Holiday Duo Feature</span>
-      <h3 class="weekly-title">Oatmeal Cream Pie &amp; Peppermint Brownie Box</h3>
-      <p class="weekly-desc">Treat yourself to our soft Spiced Oatmeal Cream Pie paired with a fudgy Peppermint Bark Brown Butter Brownie—made for cozy winter nights!</p>
+      <h3 class="weekly-title">Oatmeal Cream Pie &amp; Hot Cocoa Cookie Duo</h3>
+      <p class="weekly-desc">Pair our soft Spiced Oatmeal Cream Pie with a rich Hot Cocoa Marshmallow Cookie—made for cozy winter nights!</p>
     </div>
     <div class="weekly-actions">
       <button class="weekly-action" onclick="addHolidayDuoToCart()">+ Add Holiday Duo</button>
@@ -713,11 +772,11 @@
     <div class="menu-header">
       <span class="menu-badge">
         <span>🎄</span>
-        December Holiday Drop
+        <span id="menuHeaderBadgeText">Pre-Order Menu • Holiday Drop Dec 1</span>
       </span>
       <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--accent-brown); margin-bottom: 0.5rem;">Order Form Details</h2>
       <p style="color: var(--text-muted); font-size: 0.95rem;">Delivery ($2 in Gilbert, other areas negotiable by distance) or free pickup strictly Saturday/Sunday. Add items directly to your cart below!</p>
-      <div class="menu-status-pill">✨ December Holiday Pre-Orders Open • Sat/Sun Pickup &amp; Gilbert Delivery</div>
+      <div class="menu-status-pill" id="menuStatusPillText">✨ Pre-Orders Open • Christmas Menu Unlocks Dec 1</div>
     </div>
 
     <div class="menu-category-filters">
@@ -730,9 +789,20 @@
     <div class="menu-grid">
       <!-- Signature Cookies & Holiday Sandwich Pies -->
       <div class="menu-category" data-menu-cat="cookies-bars">
-        <h3 class="menu-category-title">Signature Cookies &amp; Holiday Treats</h3>
+        <h3 class="menu-category-title">Signature Cookies &amp; Boxes</h3>
 
-        <div class="menu-item">
+        <div class="menu-item christmas-locked">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Holiday Cookie Assortment Box (12-Pack)<span class="holiday-tag">Holiday Drop</span></span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$48.00 / 12-pack</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('box_holiday12')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">A gift-ready dozen featuring Spiced Oatmeal Cream Pies, Brown Butter Snickerdoodles, Hot Cocoa Marshmallow Cookies, Gingerbread Crinkles, and Brown Butter Espresso Cookies.</p>
+        </div>
+
+        <div class="menu-item christmas-locked">
           <div class="menu-item-header">
             <span class="menu-item-name">Homemade Spiced Oatmeal Cream Pie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -743,7 +813,29 @@
           <p class="menu-item-desc">Two soft, chewy brown-sugar cinnamon oatmeal cookies hugging a thick layer of whipped vanilla bean marshmallow buttercream.</p>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item christmas-locked">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Brown Butter Snickerdoodle Cookie<span class="holiday-tag">Holiday Drop</span></span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$4.50 / large</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('c_snick')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Nutty browned butter dough rolled generously in warm cinnamon sugar with soft, pillowy centers and crisp edges.</p>
+        </div>
+
+        <div class="menu-item christmas-locked">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Hot Cocoa Marshmallow Cookie<span class="holiday-tag">Holiday Drop</span></span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$4.50 / large</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('c_cocoa')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Rich dark cocoa cookie studded with chocolate chunks and finished with a gooey toasted marshmallow center.</p>
+        </div>
+
+        <div class="menu-item christmas-locked">
           <div class="menu-item-header">
             <span class="menu-item-name">Gingerbread Molasses Crinkle Cookie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -791,17 +883,6 @@
       <!-- Brownies, Pastries & Classic Macarons -->
       <div class="menu-category" data-menu-cat="pastries-macarons">
         <h3 class="menu-category-title">Brownies, Pastries &amp; Macarons</h3>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Peppermint Bark Brown Butter Brownie<span class="holiday-tag">Holiday Drop</span></span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$5.50 / large</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('p_pepbrn')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Ultra-fudgy brown butter brownie layered with white chocolate peppermint drizzle and crushed candy cane pieces.</p>
-        </div>
 
         <div class="menu-item">
           <div class="menu-item-header">
@@ -941,7 +1022,7 @@
         <div class="catering-card">
           <div>
             <h4>🍪 Holiday Cookie &amp; Brownie Boxes</h4>
-            <p>Assorted boxes of our gourmet signature cookies, Oatmeal Cream Pies, Peppermint Brownies, and Gluten-Free options baked fresh for your group.</p>
+            <p>Assorted boxes of our gourmet signature cookies, Oatmeal Cream Pies, Brown Butter Snickerdoodles, Hot Cocoa Cookies, and Gluten-Free options baked fresh for your group.</p>
           </div>
           <div>
             <span style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; display: block;">Custom Pricing by Headcount</span>
@@ -1056,7 +1137,7 @@
         </a>
       </div>
 
-      <button class="signup-button" onclick="handleNewsletter()">Send me sweets ✨</button>
+      <button class="signup-button" onclick="handleNewsletter()">Send me sweets</button>
 
       <div class="app-store-container">
         <p class="app-store-text">Take Sally's Sweets with you</p>
@@ -1294,14 +1375,62 @@
     };
     window.closeModal = function(modalId) { document.getElementById(modalId).style.display = 'none'; };
 
-    // --- Live Header Countdown ---
+    // --- Automatic December 1st Christmas Menu Unlock & Live Countdowns ---
+    const christmasMenuDropDate = new Date('2026-12-01T00:00:00');
+    const christmasDayDate = new Date('2026-12-25T00:00:00');
+    let isChristmasMenuUnlocked = false;
+
+    function unlockChristmasMenu() {
+      if (isChristmasMenuUnlocked) return;
+      isChristmasMenuUnlocked = true;
+
+      document.querySelectorAll('.christmas-locked').forEach(el => {
+        el.classList.remove('christmas-locked');
+      });
+
+      const countdownBanner = document.getElementById('christmasDropCountdownBanner');
+      if (countdownBanner) countdownBanner.style.display = 'none';
+
+      const navDropPill = document.getElementById('navMenuCountdownPill');
+      if (navDropPill) navDropPill.style.display = 'none';
+
+      const badgeText = document.getElementById('menuHeaderBadgeText');
+      if (badgeText) badgeText.innerText = 'December Holiday Drop';
+
+      const statusText = document.getElementById('menuStatusPillText');
+      if (statusText) statusText.innerText = '🎄 Christmas Menu Live • Sat/Sun Pickup & Gilbert Delivery';
+    }
+
     function updateNavCountdowns() {
       const now = new Date();
-      const christmasDate = new Date('2026-12-25T00:00:00');
-      const diffXmas = christmasDate - now;
+      const diffXmas = christmasDayDate - now;
       const daysXmas = Math.max(0, Math.floor(diffXmas / (1000 * 60 * 60 * 24)));
       const elXmas = document.getElementById('daysToChristmas');
       if (elXmas) elXmas.innerText = daysXmas;
+
+      const diffDrop = christmasMenuDropDate - now;
+      if (diffDrop <= 0) {
+        unlockChristmasMenu();
+        return;
+      }
+
+      const d = Math.floor(diffDrop / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diffDrop / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diffDrop / (1000 * 60)) % 60);
+      const s = Math.floor((diffDrop / 1000) % 60);
+
+      const navDaysEl = document.getElementById('navDaysToMenu');
+      if (navDaysEl) navDaysEl.innerText = d;
+
+      const dEl = document.getElementById('dropDays');
+      const hEl = document.getElementById('dropHours');
+      const mEl = document.getElementById('dropMinutes');
+      const sEl = document.getElementById('dropSeconds');
+
+      if (dEl) dEl.innerText = String(d).padStart(2, '0');
+      if (hEl) hEl.innerText = String(h).padStart(2, '0');
+      if (mEl) mEl.innerText = String(m).padStart(2, '0');
+      if (sEl) sEl.innerText = String(s).padStart(2, '0');
     }
 
     setInterval(updateNavCountdowns, 1000);
@@ -1385,12 +1514,14 @@
 
     // --- Interactive Cart System ---
     const cartProducts = [
+      { id: 'box_holiday12', name: "Holiday Cookie Assortment Box (12-Pack)", price: 48.00, type: "box" },
       { id: 'c_ocp', name: "Homemade Spiced Oatmeal Cream Pie", price: 5.50, type: "cookie" },
+      { id: 'c_snick', name: "Brown Butter Snickerdoodle Cookie", price: 4.50, type: "cookie" },
+      { id: 'c_cocoa', name: "Hot Cocoa Marshmallow Cookie", price: 4.50, type: "cookie" },
       { id: 'c_ginger', name: "Gingerbread Molasses Crinkle Cookie", price: 4.50, type: "cookie" },
       { id: 'c_bbe', name: "Brown Butter Espresso Cookie", price: 4.50, type: "cookie" },
       { id: 'gf_cookie', name: "Gluten-Free Brown Butter Chocolate Chip Cookie", price: 4.50, type: "cookie" },
       { id: 'c_cc', name: "Coffee Cake Cookies", price: 4.50, type: "cookie" },
-      { id: 'p_pepbrn', name: "Peppermint Bark Brown Butter Brownie", price: 5.50, type: "pastry" },
       { id: 'p_brn', name: "Velvet Crinkle Brown Butter Brownie", price: 5.00, type: "pastry" },
       { id: 'gf_brownie', name: "Gluten-Free Velvet Crinkle Brown Butter Brownie", price: 5.00, type: "pastry" },
       { id: 'mac_van', name: "Vanilla Bean Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
@@ -1420,7 +1551,7 @@
 
     window.addHolidayDuoToCart = function() {
       window.addDirectToCart('c_ocp', true);
-      window.addDirectToCart('p_pepbrn', true);
+      window.addDirectToCart('c_cocoa', true);
       window.showToast("Holiday Duo added to cart! 🎄");
     };
 
@@ -1542,7 +1673,7 @@
     window.handleNewsletter = function() {
       if (window.currentUser) {
         const name = window.currentUser.displayName ? window.currentUser.displayName.split(' ')[0] : "there";
-        window.showToast("You're already on the list, " + name + "! ✨");
+        window.showToast("You're already on the list, " + name + "!");
       } else {
         window.openLoginModal();
       }
