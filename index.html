@@ -11,27 +11,27 @@
   
   <style>
     :root {
-      /* November Autumn & Warm Holiday Vibe */
-      --bg-main: #FAF3EC;
+      /* Cozy Winter & Christmas Bakery Palette */
+      --bg-main: #FAF6F2;
       --card-bg: #FFFFFF;
-      --text-main: #2C1E1A;
-      --text-muted: #7E655D;
-      --accent-brown: #4A2E23;
-      --accent-gold: #A84E1B; 
-      --soft-border: #E6D4CC;
-      --pill-bg: #F7E8E1;
+      --text-main: #2A1D1B;
+      --text-muted: #786360;
+      --accent-brown: #2D4A3E; /* Pine Forest Green */
+      --accent-gold: #8B2635;  /* Festive Cranberry / Mulled Wine */
+      --soft-border: #E5D9D5;
+      --pill-bg: #F3EAE7;
     }
 
     /* Dark Mode Theme Colors */
     html.dark-mode {
-      --bg-main: #1F1A18;
-      --card-bg: #2C2624;
-      --text-main: #F5EFEB;
-      --text-muted: #A89C97;
-      --accent-brown: #D9B3A0;
-      --accent-gold: #D67A42;
-      --soft-border: #4A403C;
-      --pill-bg: #3D332F;
+      --bg-main: #1A1717;
+      --card-bg: #262222;
+      --text-main: #F5F0EE;
+      --text-muted: #A69A98;
+      --accent-brown: #8FBCAA;
+      --accent-gold: #D45D6E;
+      --soft-border: #423A3A;
+      --pill-bg: #362E2E;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,13 +73,13 @@
       transition: background-color 0.3s, color 0.3s;
     }
 
-    .timer-widget { background: var(--accent-gold); color: #FFF; padding: 12px 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0; box-shadow: 0 4px 12px rgba(188, 97, 41, 0.25); }
+    .timer-widget { background: var(--accent-gold); color: #FFF; padding: 12px 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0; box-shadow: 0 4px 12px rgba(139, 38, 53, 0.25); }
     .timer-label { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
     .timer-time { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
     .timer-stop { background: rgba(0,0,0,0.15); border: none; color: #FFF; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: background 0.2s; }
     .timer-stop:hover { background: rgba(0,0,0,0.25); }
 
-    #globalTimer { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent-gold); color: #FFF; padding: 12px 24px; border-radius: 30px; box-shadow: 0 10px 25px rgba(188, 97, 41, 0.35); z-index: 3000; font-weight: 700; align-items: center; gap: 15px; display: none; }
+    #globalTimer { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent-gold); color: #FFF; padding: 12px 24px; border-radius: 30px; box-shadow: 0 10px 25px rgba(139, 38, 53, 0.35); z-index: 3000; font-weight: 700; align-items: center; gap: 15px; display: none; }
     #customToast { position: fixed; top: 20px; right: 20px; background: var(--accent-brown); color: #FFF; padding: 1rem 1.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 2000; display: none; align-items: center; gap: 12px; font-weight: 500; animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     
     /* Back to Top Floating Button */
@@ -111,6 +111,12 @@
     @keyframes slideIn { from { transform: translateY(-20px) scale(0.95); opacity: 0; filter: blur(4px); } to { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); } }
     @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
     @keyframes modalPop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes gentleSnow {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(340px) translateX(18px); opacity: 0; }
+    }
 
     #customConfirmModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 2500; }
     .confirm-card { background: var(--card-bg); padding: 2rem; border-radius: 20px; max-width: 400px; width: 90%; text-align: center; animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -130,7 +136,7 @@
     .login-btn:hover { background: var(--accent-brown); color: #FFF; }
 
     .cart-nav-btn { background: var(--accent-gold); color: #FFF; border: none; padding: 0.45rem 1.2rem; border-radius: 20px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-    .cart-nav-btn:hover { transform: translateY(-2px); background: #a25120; }
+    .cart-nav-btn:hover { transform: translateY(-2px); opacity: 0.92; }
     .cart-bump { animation: bump 0.3s ease-out; }
 
     .mode-toggle-btn { background: var(--pill-bg); color: var(--text-main); border: 1px solid var(--soft-border); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 5px; }
@@ -151,7 +157,17 @@
       white-space: nowrap;
     }
 
-    .hero { text-align: center; padding: 4rem 1.5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+    .hero { text-align: center; padding: 4rem 1.5rem 1.5rem; max-width: 900px; margin: 0 auto; position: relative; overflow: hidden; }
+    .snow-container { position: absolute; top: 0; left: 0; width: 100%; height: 360px; pointer-events: none; overflow: hidden; z-index: 1; }
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: var(--accent-gold);
+      opacity: 0.35;
+      font-size: 0.95rem;
+      animation: gentleSnow linear infinite;
+    }
+    .hero-content-wrap { position: relative; z-index: 2; }
     .hero-subtitle { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.75rem; }
     .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 400; color: var(--accent-brown); line-height: 1.15; margin-bottom: 1rem; }
 
@@ -159,21 +175,21 @@
     .hero-img-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease; }
     .hero-img-wrapper:hover img { transform: scale(1.02); }
 
-    /* Weekly Feature / Combo Banner */
+    /* Weekly Holiday Feature Banner */
     .weekly-feature-banner {
       max-width: 1000px;
       margin: 3rem auto 1rem;
-      background: linear-gradient(135deg, var(--accent-brown), #3d2319);
-      color: #FAF7F2;
+      background: linear-gradient(135deg, var(--accent-brown), #1e352c);
+      color: #FAF6F2;
       border-radius: 20px;
       padding: 2rem 2.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 30px rgba(84, 51, 37, 0.2);
+      box-shadow: 0 10px 30px rgba(45, 74, 62, 0.22);
       flex-wrap: wrap;
       gap: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
     }
     .weekly-badge {
       background: var(--accent-gold);
@@ -195,7 +211,7 @@
     }
     .weekly-desc {
       font-size: 0.95rem;
-      color: #D4C5BE;
+      color: #DFECE6;
     }
     .weekly-actions {
       display: flex;
@@ -211,15 +227,15 @@
       border-radius: 30px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
     .weekly-action:hover {
       transform: translateY(-2px);
-      background: #a25120;
+      opacity: 0.92;
     }
     .weekly-secondary-btn {
       background: rgba(255, 255, 255, 0.14);
-      color: #FAF7F2;
+      color: #FAF6F2;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 11px 20px;
       border-radius: 30px;
@@ -296,11 +312,11 @@
     .menu-section { background-color: var(--card-bg); padding: 5rem 1.5rem 2rem; margin-top: 2rem; }
     .menu-header { text-align: center; margin-bottom: 2.5rem; }
     .menu-badge { background: var(--pill-bg); color: var(--accent-brown); padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; margin-bottom: 1rem; }
-    .menu-badge svg { margin-right: 6px; color: var(--accent-gold); }
+    .menu-badge span { margin-right: 6px; }
     .menu-status-pill {
       display: inline-block;
       margin-top: 0.75rem;
-      background: rgba(168, 78, 27, 0.12);
+      background: rgba(139, 38, 53, 0.1);
       color: var(--accent-gold);
       padding: 5px 14px;
       border-radius: 20px;
@@ -339,7 +355,19 @@
     .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
     .menu-item-name { font-weight: 600; color: var(--text-main); font-size: 1.05rem; flex: 1; padding-right: 10px; }
     .gf-badge {
-      background: rgba(168, 78, 27, 0.14);
+      background: rgba(45, 74, 62, 0.12);
+      color: var(--accent-brown);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .holiday-tag {
+      background: rgba(139, 38, 53, 0.12);
       color: var(--accent-gold);
       font-size: 0.7rem;
       font-weight: 700;
@@ -359,8 +387,8 @@
     html.dark-mode .add-to-cart-btn:hover { background: var(--accent-gold); color: #1C1C1E; }
 
     .preorder-btn-container { text-align: center; margin-top: 4rem; margin-bottom: 4rem; }
-    .preorder-action-btn { background: var(--accent-brown); color: #FFF; border: none; padding: 16px 36px; border-radius: 30px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, background 0.2s; box-shadow: 0 8px 20px rgba(84, 51, 37, 0.2); }
-    .preorder-action-btn:hover { transform: translateY(-3px); background: #3d2319; }
+    .preorder-action-btn { background: var(--accent-brown); color: #FFF; border: none; padding: 16px 36px; border-radius: 30px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, opacity 0.2s; box-shadow: 0 8px 20px rgba(45, 74, 62, 0.22); }
+    .preorder-action-btn:hover { transform: translateY(-3px); opacity: 0.93; }
     .preorder-action-btn:disabled { background: var(--text-muted); cursor: not-allowed; box-shadow: none; transform: none; }
 
     /* Aesthetic Reviews Carousel Section */
@@ -479,11 +507,11 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
     .surprise-btn:hover {
       transform: translateY(-2px);
-      background: #8f4115;
+      opacity: 0.92;
     }
 
     /* Recipe Grid */
@@ -499,7 +527,7 @@
     .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--accent-brown); margin-bottom: 0.5rem; }
     .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
     .macro-row { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
-    .macro-pill { background: rgba(188, 97, 41, 0.1); color: var(--accent-gold); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
+    .macro-pill { background: rgba(139, 38, 53, 0.1); color: var(--accent-gold); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
     .card-meta { display: flex; justify-content: space-between; border-top: 1px solid var(--soft-border); padding-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
 
     /* Modals */
@@ -513,7 +541,7 @@
     .btn-toggle.active { background: var(--accent-brown); color: #FFF; border-color: var(--accent-brown); }
     .ingredient-list { list-style: none; padding-left: 0; }
     .ingredient-list li { margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
-    .inline-timer-btn { display: inline-flex; align-items: center; background: var(--accent-gold); color: #FFF; padding: 6px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; margin-left: 10px; box-shadow: 0 2px 8px rgba(188, 97, 41, 0.3); transition: transform 0.1s; }
+    .inline-timer-btn { display: inline-flex; align-items: center; background: var(--accent-gold); color: #FFF; padding: 6px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; margin-left: 10px; box-shadow: 0 2px 8px rgba(139, 38, 53, 0.3); transition: transform 0.1s; }
     .inline-timer-btn:active { transform: scale(0.95); }
 
     .locked-container { position: relative; margin-top: 1.5rem; border-radius: 16px; overflow: hidden; border: 1px solid var(--soft-border); }
@@ -521,10 +549,10 @@
     html.dark-mode .blurred-text { background: #2C2C2E; }
     .blurred-text { filter: blur(6px); opacity: 0.4; user-select: none; padding: 2rem; }
     .unlock-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
-    html:not(.dark-mode) .unlock-overlay { background: linear-gradient(to bottom, rgba(252,248,245,0.4), rgba(252,248,245,0.95) 30%); }
-    html.dark-mode .unlock-overlay { background: linear-gradient(to bottom, rgba(31,26,24,0.4), rgba(31,26,24,0.95) 30%); }
+    html:not(.dark-mode) .unlock-overlay { background: linear-gradient(to bottom, rgba(250,246,242,0.4), rgba(250,246,242,0.95) 30%); }
+    html.dark-mode .unlock-overlay { background: linear-gradient(to bottom, rgba(26,23,23,0.4), rgba(26,23,23,0.95) 30%); }
 
-    .app-download-btn { background: var(--accent-gold); color: #FFF; border: none; padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 1.1rem; cursor: pointer; margin-top: 1.5rem; box-shadow: 0 4px 15px rgba(188, 97, 41, 0.3); transition: transform 0.2s; }
+    .app-download-btn { background: var(--accent-gold); color: #FFF; border: none; padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 1.1rem; cursor: pointer; margin-top: 1.5rem; box-shadow: 0 4px 15px rgba(139, 38, 53, 0.3); transition: transform 0.2s; }
     .app-download-btn:hover { transform: translateY(-2px); }
     .app-download-btn:disabled { background: var(--text-muted); cursor: not-allowed; box-shadow: none; transform: none; }
 
@@ -543,7 +571,7 @@
     /* Extras & Newsletter */
     .landing-extras { width: 100%; }
     .basics-section { padding: 5rem 1.5rem; text-align: center; background-color: var(--bg-main); }
-    .category-tag { font-size: 0.8rem; font-weight: 700; color: #8C5A47; letter-spacing: 2px; margin-bottom: 0.75rem; text-transform: uppercase; }
+    .category-tag { font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 2px; margin-bottom: 0.75rem; text-transform: uppercase; }
     .main-heading { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--text-main); margin-bottom: 3rem; font-weight: 500; }
     .cards-row { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
     .basics-card { background: var(--card-bg); border-radius: 16px; padding: 2rem; width: 320px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid var(--soft-border); transition: transform 0.25s ease; }
@@ -551,19 +579,19 @@
     .basics-card .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--accent-brown); margin-bottom: 0.5rem; }
     .basics-card .card-body { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
 
-    .newsletter-section { background-color: #3A1E14; padding: 5rem 1.5rem; text-align: center; color: #FAF7F2; }
-    .newsletter-heading { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin-bottom: 0.75rem; color: #FAF7F2; font-weight: 500; }
-    .newsletter-sub { font-size: 0.95rem; color: #D4C5BE; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .newsletter-section { background-color: #243830; padding: 5rem 1.5rem; text-align: center; color: #FAF6F2; }
+    .newsletter-heading { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin-bottom: 0.75rem; color: #FAF6F2; font-weight: 500; }
+    .newsletter-sub { font-size: 0.95rem; color: #D4E0DB; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
     .social-icons-row { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
     .icon-container { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; transition: background 0.2s; color: #FFF; text-decoration: none; }
     .icon-container:hover { background: rgba(255, 255, 255, 0.2); }
     .icon-container svg { width: 20px; height: 20px; fill: #FFF; }
     
-    .signup-button { background: #BC6129; color: #FFF; padding: 14px 32px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-bottom: 3rem; }
-    .signup-button:hover { background: #9c5122; transform: translateY(-2px); }
+    .signup-button { background: #8B2635; color: #FFF; padding: 14px 32px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-bottom: 3rem; }
+    .signup-button:hover { background: #701d29; transform: translateY(-2px); }
     
     .app-store-container { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; max-width: 400px; margin: 0 auto; }
-    .app-store-text { color: #D4C5BE; font-size: 0.9rem; margin-bottom: 1rem; }
+    .app-store-text { color: #D4E0DB; font-size: 0.9rem; margin-bottom: 1rem; }
     .app-store-button { display: inline-flex; align-items: center; background: #000; color: #FFF; padding: 12px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; text-decoration: none; }
     .app-store-button:hover { transform: translateY(-2px); }
 
@@ -585,10 +613,6 @@
       }
     }
   </style>
-
-  <script>
-    document.documentElement.classList.add('november-holiday-theme');
-  </script>
 </head>
 <body>
 
@@ -625,11 +649,8 @@
   <header>
     <a href="#" class="brand-logo">Sally's Sweets</a>
     <nav>
-      <div class="nav-countdown-pill" title="Countdown to Christmas Menu Drop">
-        🎄 Menu Drop: <strong id="daysToMenu">0</strong>d
-      </div>
       <div class="nav-countdown-pill" title="Countdown to Christmas Day">
-        🎁 Christmas: <strong id="daysToChristmas">0</strong>d
+        🎄 Christmas: <strong id="daysToChristmas">0</strong>d
       </div>
       <a href="#recipes">Recipes</a>
       <a onclick="openAboutModal()">About Sally</a>
@@ -650,28 +671,39 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="hero-subtitle reveal-on-scroll" style="color: var(--accent-brown); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; text-transform: none; letter-spacing: 0;">
-      "A prescription for happiness." <br>
-      <span style="font-size: 1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; color: var(--text-muted);">- Sally</span>
+    <div class="snow-container" aria-hidden="true">
+      <span class="snowflake" style="left: 10%; animation-duration: 9s; animation-delay: 0s;">❄</span>
+      <span class="snowflake" style="left: 25%; animation-duration: 11s; animation-delay: 2s;">✦</span>
+      <span class="snowflake" style="left: 42%; animation-duration: 8.5s; animation-delay: 1s;">❄</span>
+      <span class="snowflake" style="left: 60%; animation-duration: 12s; animation-delay: 3s;">✦</span>
+      <span class="snowflake" style="left: 78%; animation-duration: 9.5s; animation-delay: 0.5s;">❄</span>
+      <span class="snowflake" style="left: 90%; animation-duration: 10.5s; animation-delay: 2.5s;">✦</span>
     </div>
-    <div class="hero-subtitle reveal-on-scroll" style="margin-top: 15px;">Autumn Collection • Decadent • Simple</div>
-    <h1 class="reveal-on-scroll">Perfected recipes for brown butter bakes &amp; sweet treats.</h1>
-    
-    <!-- FEATURED HERO IMAGE (Brookie.jpg) -->
-    <div class="hero-img-wrapper reveal-on-scroll">
-      <img src="Brookie.jpg" alt="Sally's Sweets Brookies & Cookies">
+
+    <div class="hero-content-wrap">
+      <div class="hero-subtitle reveal-on-scroll" style="color: var(--accent-brown); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; text-transform: none; letter-spacing: 0;">
+        "A prescription for happiness." <br>
+        <span style="font-size: 1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; color: var(--text-muted);">- Sally</span>
+      </div>
+      <div class="hero-subtitle reveal-on-scroll" style="margin-top: 15px;">🎄 Holiday Collection • Cozy • Decadent</div>
+      <h1 class="reveal-on-scroll">Perfected recipes for brown butter bakes &amp; sweet treats.</h1>
+      
+      <!-- FEATURED HERO IMAGE (Brookie.jpg) -->
+      <div class="hero-img-wrapper reveal-on-scroll">
+        <img src="Brookie.jpg" alt="Sally's Sweets Brookies & Cookies">
+      </div>
     </div>
   </section>
 
-  <!-- WEEKLY FEATURE / COMBO OF THE WEEK BANNER -->
+  <!-- WEEKLY HOLIDAY FEATURE BANNER -->
   <div class="weekly-feature-banner reveal-on-scroll">
     <div>
-      <span class="weekly-badge">⭐ Flavor of the Week Feature</span>
-      <h3 class="weekly-title">Pumpkin Spice Cookie &amp; Tiramisu Cup Combo</h3>
-      <p class="weekly-desc">Pair our cozy Pumpkin Spice Brown Butter Cookie with our signature Cloud Nine Tiramisu Cup for the ultimate fall treat experience!</p>
+      <span class="weekly-badge">🎄 Holiday Duo Feature</span>
+      <h3 class="weekly-title">Oatmeal Cream Pie &amp; Peppermint Brownie Box</h3>
+      <p class="weekly-desc">Treat yourself to our soft Spiced Oatmeal Cream Pie paired with a fudgy Peppermint Bark Brown Butter Brownie—made for cozy winter nights!</p>
     </div>
     <div class="weekly-actions">
-      <button class="weekly-action" onclick="addWeeklyComboToCart()">+ Add Combo to Cart</button>
+      <button class="weekly-action" onclick="addHolidayDuoToCart()">+ Add Holiday Duo</button>
       <button class="weekly-secondary-btn" onclick="openRequestModal()">Open Checkout</button>
     </div>
   </div>
@@ -680,57 +712,46 @@
   <section id="menu" class="menu-section reveal-on-scroll">
     <div class="menu-header">
       <span class="menu-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
-        This Week's Autumn Drop &amp; November Pies
+        <span>🎄</span>
+        December Holiday Drop
       </span>
       <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--accent-brown); margin-bottom: 0.5rem;">Order Form Details</h2>
       <p style="color: var(--text-muted); font-size: 0.95rem;">Delivery ($2 in Gilbert, other areas negotiable by distance) or free pickup strictly Saturday/Sunday. Add items directly to your cart below!</p>
-      <div class="menu-status-pill">✨ Pre-Orders Open • Sat/Sun Pickup &amp; Gilbert Delivery</div>
+      <div class="menu-status-pill">✨ December Holiday Pre-Orders Open • Sat/Sun Pickup &amp; Gilbert Delivery</div>
     </div>
 
     <div class="menu-category-filters">
       <button class="menu-cat-btn active" onclick="filterMenuSection('all', this)">All Menu Items</button>
-      <button class="menu-cat-btn" onclick="filterMenuSection('cookies-bars', this)">Cookies &amp; Bars</button>
-      <button class="menu-cat-btn" onclick="filterMenuSection('pies-pastries', this)">November Pies &amp; Pastries</button>
+      <button class="menu-cat-btn" onclick="filterMenuSection('cookies-bars', this)">Cookies &amp; Sandwich Pies</button>
+      <button class="menu-cat-btn" onclick="filterMenuSection('pastries-macarons', this)">Brownies, Pastries &amp; Macarons</button>
       <button class="menu-cat-btn" onclick="filterMenuSection('cups-med', this)">Cups &amp; Kunafa</button>
     </div>
 
     <div class="menu-grid">
-      <!-- Signature Cookies & Bars -->
+      <!-- Signature Cookies & Holiday Sandwich Pies -->
       <div class="menu-category" data-menu-cat="cookies-bars">
-        <h3 class="menu-category-title">Signature Cookies & Bars</h3>
-        
+        <h3 class="menu-category-title">Signature Cookies &amp; Holiday Treats</h3>
+
         <div class="menu-item">
           <div class="menu-item-header">
-            <span class="menu-item-name">Homemade Biscoff Cookie Butter Krispie</span>
+            <span class="menu-item-name">Homemade Spiced Oatmeal Cream Pie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
-              <span class="menu-item-price">$4.50 / large sq.</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('rk_bisc')">+ Add</button>
+              <span class="menu-item-price">$5.50 / sandwich</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('c_ocp')">+ Add</button>
             </div>
           </div>
-          <p class="menu-item-desc">A massive, thick-cut marshmallow treat loaded with melted cookie butter and crushed Biscoff.</p>
+          <p class="menu-item-desc">Two soft, chewy brown-sugar cinnamon oatmeal cookies hugging a thick layer of whipped vanilla bean marshmallow buttercream.</p>
         </div>
 
         <div class="menu-item">
           <div class="menu-item-header">
-            <span class="menu-item-name">Cookies & Cream Oreo Krispie</span>
+            <span class="menu-item-name">Gingerbread Molasses Crinkle Cookie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
-              <span class="menu-item-price">$4.50 / large sq.</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('rk_cnc')">+ Add</button>
+              <span class="menu-item-price">$4.50 / large</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('c_ginger')">+ Add</button>
             </div>
           </div>
-          <p class="menu-item-desc">Our thick gourmet Krispie loaded with crushed Oreos and white chocolate drizzle.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Brown Butter Sea Salt Krispie</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$4.00 / large sq.</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('rk_bb')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">A sophisticated take on the classic using deeply browned butter and flaky sea salt.</p>
+          <p class="menu-item-desc">Warm ginger, clove, and dark molasses dough rolled in sparkling sugar for a snowy crackle finish.</p>
         </div>
 
         <div class="menu-item">
@@ -757,28 +778,6 @@
 
         <div class="menu-item">
           <div class="menu-item-header">
-            <span class="menu-item-name">Pumpkin Spice Brown Butter Cookie</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$4.50 / large</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('c_ps')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Rich brown butter dough packed with warm autumn spices, blotted pumpkin puree, and semi-sweet chocolate.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Cinnamon Sugar Pumpkin Butter Sugar Cookies</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$4.50 / large</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('c_psug')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Tender sugar cookies centered with rich pumpkin butter and rolled in cinnamon sugar.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
             <span class="menu-item-name">Coffee Cake Cookies</span>
             <div style="text-align: right;">
               <span class="menu-item-price">$4.50 / large</span><br>
@@ -789,129 +788,19 @@
         </div>
       </div>
 
-      <!-- Pastries & November Pie Shop -->
-      <div class="menu-category" data-menu-cat="pies-pastries">
-        <h3 class="menu-category-title">Pastries & November Pie Shop</h3>
-        
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Milk Bar Pumpkin Pie</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$38.00 / 9" pie</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('pie_milkbar')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Silky spiced pumpkin filling baked inside a signature rich and buttery crust.</p>
-        </div>
+      <!-- Brownies, Pastries & Classic Macarons -->
+      <div class="menu-category" data-menu-cat="pastries-macarons">
+        <h3 class="menu-category-title">Brownies, Pastries &amp; Macarons</h3>
 
         <div class="menu-item">
           <div class="menu-item-header">
-            <span class="menu-item-name">Brown Butter Salted Caramel Apple Pie</span>
+            <span class="menu-item-name">Peppermint Bark Brown Butter Brownie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
-              <span class="menu-item-price">$42.00 / 9" pie</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('pie_apple')">+ Add</button>
+              <span class="menu-item-price">$5.50 / large</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('p_pepbrn')">+ Add</button>
             </div>
           </div>
-          <p class="menu-item-desc">Crisp autumn apples tossed in deeply browned butter and homemade gourmet salted caramel.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Spiced Pumpkin Praline Pie</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$42.00 / 9" pie</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('pie_praline')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Rich spiced pumpkin filling topped with a crunchy, buttery toasted pecan praline crust.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Classic Dutch Apple Crumble Pie</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$36.00 / 9" pie</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('pie_dutch')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Tender spiced apples piled high under a thick, buttery brown sugar streusel crumble.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Pumpkin Spice Macarons</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$16.00 / half-dz</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_ps')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Delicate shells filled with a spiced pumpkin buttercream.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Brown Sugar Cinnamon Macarons</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$16.00 / half-dz</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_bsc')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Warm, cozy notes of dark brown sugar and cinnamon spice.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Maple Pecan Macarons</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$16.00 / half-dz</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_maple')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Rich maple buttercream centered with toasted pecans.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Salted Caramel Macarons</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$16.00 / half-dz</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_sc')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Sweet and salty perfection featuring homemade gourmet caramel.</p>
-        </div>
-        
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Vanilla Macarons</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$16.00 / half-dz</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_van')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Elegant and simple with pure vanilla bean paste.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Thick-Cut Chocolate Chip Banana Bread</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$5.00 / slice</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('p_bb')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Incredibly moist, thick-cut bakery slices loaded with dark chocolate chips.</p>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">Sally's Famous Fluffy Cinnamon Rolls</span>
-            <div style="text-align: right;">
-              <span class="menu-item-price">$6.00 / jumbo</span><br>
-              <button class="add-to-cart-btn" onclick="addDirectToCart('p_cinn')">+ Add</button>
-            </div>
-          </div>
-          <p class="menu-item-desc">Cloud-like dough swirled with rich cinnamon sugar and velvety cream cheese glaze.</p>
+          <p class="menu-item-desc">Ultra-fudgy brown butter brownie layered with white chocolate peppermint drizzle and crushed candy cane pieces.</p>
         </div>
 
         <div class="menu-item">
@@ -934,6 +823,72 @@
             </div>
           </div>
           <p class="menu-item-desc">Fudgy dark cocoa and browned butter with a glossy crinkle top that tastes just like the classic—100% gluten-free.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Vanilla Bean Macarons</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$16.00 / half-dz</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_van')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Crisp, delicate almond shells filled with silky pure vanilla bean paste buttercream.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Salted Caramel Macarons</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$16.00 / half-dz</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_sc')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Sweet and salty perfection featuring homemade gourmet salted caramel buttercream.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Cookies &amp; Cream Oreo Macarons</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$16.00 / half-dz</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_oreo')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Oreo-speckled shells sandwiched with creamy cookies &amp; cream filling.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Biscoff Cookie Butter Macarons</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$16.00 / half-dz</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('mac_bisc')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Delicate shells filled with rich caramelized Lotus Biscoff cookie buttercream.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Thick-Cut Chocolate Chip Banana Bread</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$5.00 / slice</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('p_bb')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Incredibly moist, thick-cut bakery slices loaded with dark chocolate chips.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Sally's Famous Fluffy Cinnamon Rolls</span>
+            <div style="text-align: right;">
+              <span class="menu-item-price">$6.00 / jumbo</span><br>
+              <button class="add-to-cart-btn" onclick="addDirectToCart('p_cinn')">+ Add</button>
+            </div>
+          </div>
+          <p class="menu-item-desc">Cloud-like dough swirled with rich cinnamon sugar and velvety cream cheese glaze.</p>
         </div>
       </div>
 
@@ -978,19 +933,19 @@
 
     <!-- CATERING & LARGE ORDERS SECTION -->
     <section class="catering-section">
-      <div class="category-tag" style="margin-bottom: 0.5rem; text-align: center;">EVENT SERVICES</div>
+      <div class="category-tag" style="margin-bottom: 0.5rem; text-align: center;">HOLIDAY &amp; EVENT SERVICES</div>
       <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--accent-brown); text-align: center; margin-bottom: 0.5rem;">Catering &amp; Large Orders</h2>
-      <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto;">Hosting an ASU student event, birthday party, or family gathering? Let Sally's Sweets sweeten your celebration with custom bulk platters and dessert spreads.</p>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto;">Hosting a holiday party, finals study session, birthday, or family gathering? Let Sally's Sweets sweeten your celebration with custom bulk platters and dessert spreads.</p>
       
       <div class="catering-grid">
         <div class="catering-card">
           <div>
-            <h4>🍪 Cookie Spread Boxes</h4>
-            <p>Assorted boxes of our gourmet signature cookies (Brown Butter Espresso, Pumpkin Spice, Coffee Cake, plus Gluten-Free options) baked fresh for your group.</p>
+            <h4>🍪 Holiday Cookie &amp; Brownie Boxes</h4>
+            <p>Assorted boxes of our gourmet signature cookies, Oatmeal Cream Pies, Peppermint Brownies, and Gluten-Free options baked fresh for your group.</p>
           </div>
           <div>
             <span style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; display: block;">Custom Pricing by Headcount</span>
-            <button class="catering-inquire-btn" onclick="openCateringInquiry('Cookie Spread Box')">Inquire About Box →</button>
+            <button class="catering-inquire-btn" onclick="openCateringInquiry('Holiday Cookie & Brownie Box')">Inquire About Box →</button>
           </div>
         </div>
         <div class="catering-card">
@@ -1006,10 +961,10 @@
         <div class="catering-card">
           <div>
             <h4>🎁 Macaron Gift Boxes</h4>
-            <p>Elegant half-dozen or full-dozen boxes featuring seasonal fall flavors like Pumpkin Spice and Maple Pecan.</p>
+            <p>Elegant half-dozen or full-dozen boxes featuring Vanilla Bean, Salted Caramel, Cookies &amp; Cream, and Biscoff macarons.</p>
           </div>
           <div>
-            <span style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; display: block;">Perfect for Party Favors</span>
+            <span style="font-weight: 700; color: var(--accent-gold); font-size: 0.9rem; display: block;">Perfect for Holiday Gifts</span>
             <button class="catering-inquire-btn" onclick="openCateringInquiry('Macaron Gift Box')">Inquire About Boxes →</button>
           </div>
         </div>
@@ -1339,22 +1294,13 @@
     };
     window.closeModal = function(modalId) { document.getElementById(modalId).style.display = 'none'; };
 
-    // --- Live Header Countdowns ---
+    // --- Live Header Countdown ---
     function updateNavCountdowns() {
       const now = new Date();
-      const menuDate = new Date('2026-12-01T00:00:00');
       const christmasDate = new Date('2026-12-25T00:00:00');
-
-      const diffMenu = menuDate - now;
       const diffXmas = christmasDate - now;
-
-      const daysMenu = Math.max(0, Math.floor(diffMenu / (1000 * 60 * 60 * 24)));
       const daysXmas = Math.max(0, Math.floor(diffXmas / (1000 * 60 * 60 * 24)));
-
-      const elMenu = document.getElementById('daysToMenu');
       const elXmas = document.getElementById('daysToChristmas');
-
-      if (elMenu) elMenu.innerText = daysMenu;
       if (elXmas) elXmas.innerText = daysXmas;
     }
 
@@ -1439,27 +1385,20 @@
 
     // --- Interactive Cart System ---
     const cartProducts = [
-      { id: 'rk_bisc', name: "Homemade Biscoff Cookie Butter Krispie", price: 4.50, type: "pastry" },
-      { id: 'rk_cnc', name: "Cookies & Cream Oreo Krispie", price: 4.50, type: "pastry" },
-      { id: 'rk_bb', name: "Brown Butter Sea Salt Krispie", price: 4.00, type: "pastry" },
+      { id: 'c_ocp', name: "Homemade Spiced Oatmeal Cream Pie", price: 5.50, type: "cookie" },
+      { id: 'c_ginger', name: "Gingerbread Molasses Crinkle Cookie", price: 4.50, type: "cookie" },
       { id: 'c_bbe', name: "Brown Butter Espresso Cookie", price: 4.50, type: "cookie" },
       { id: 'gf_cookie', name: "Gluten-Free Brown Butter Chocolate Chip Cookie", price: 4.50, type: "cookie" },
-      { id: 'c_ps', name: "Pumpkin Spice Brown Butter Cookie", price: 4.50, type: "cookie" },
-      { id: 'c_psug', name: "Cinnamon Sugar Pumpkin Butter Sugar Cookies", price: 4.50, type: "cookie" },
       { id: 'c_cc', name: "Coffee Cake Cookies", price: 4.50, type: "cookie" },
-      { id: 'pie_milkbar', name: "Milk Bar Pumpkin Pie (9\")", price: 38.00, type: "pie" },
-      { id: 'pie_apple', name: "Brown Butter Salted Caramel Apple Pie (9\")", price: 42.00, type: "pie" },
-      { id: 'pie_praline', name: "Spiced Pumpkin Praline Pie (9\")", price: 42.00, type: "pie" },
-      { id: 'pie_dutch', name: "Classic Dutch Apple Crumble Pie (9\")", price: 36.00, type: "pie" },
-      { id: 'mac_ps', name: "Pumpkin Spice Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
-      { id: 'mac_bsc', name: "Brown Sugar Cinnamon Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
-      { id: 'mac_maple', name: "Maple Pecan Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
-      { id: 'mac_sc', name: "Salted Caramel Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
-      { id: 'mac_van', name: "Vanilla Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
-      { id: 'p_bb', name: "Thick-Cut Chocolate Chip Banana Bread", price: 5.00, type: "pastry" },
-      { id: 'p_cinn', name: "Fluffy Cinnamon Roll", price: 6.00, type: "pastry" },
+      { id: 'p_pepbrn', name: "Peppermint Bark Brown Butter Brownie", price: 5.50, type: "pastry" },
       { id: 'p_brn', name: "Velvet Crinkle Brown Butter Brownie", price: 5.00, type: "pastry" },
       { id: 'gf_brownie', name: "Gluten-Free Velvet Crinkle Brown Butter Brownie", price: 5.00, type: "pastry" },
+      { id: 'mac_van', name: "Vanilla Bean Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
+      { id: 'mac_sc', name: "Salted Caramel Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
+      { id: 'mac_oreo', name: "Cookies & Cream Oreo Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
+      { id: 'mac_bisc', name: "Biscoff Cookie Butter Macarons (Half-Dozen Box)", price: 16.00, type: "macaron" },
+      { id: 'p_bb', name: "Thick-Cut Chocolate Chip Banana Bread", price: 5.00, type: "pastry" },
+      { id: 'p_cinn', name: "Fluffy Cinnamon Roll", price: 6.00, type: "pastry" },
       { id: 'cup_tir', name: "Cloud Nine Tiramisu Cup", price: 7.50, type: "cup" },
       { id: 'cup_bisc', name: "Biscoff Dream Cheesecake Cup", price: 7.50, type: "cup" },
       { id: 'm_kun', name: "Golden Crisp Cheese Kunafa", price: 8.00, type: "pastry" }
@@ -1479,10 +1418,10 @@
       cartBtn.classList.add('cart-bump');
     };
 
-    window.addWeeklyComboToCart = function() {
-      window.addDirectToCart('c_ps', true);
-      window.addDirectToCart('cup_tir', true);
-      window.showToast("Weekly Combo added to cart! 🍂");
+    window.addHolidayDuoToCart = function() {
+      window.addDirectToCart('c_ocp', true);
+      window.addDirectToCart('p_pepbrn', true);
+      window.showToast("Holiday Duo added to cart! 🎄");
     };
 
     window.openCateringInquiry = function(packageName) {
@@ -2158,7 +2097,7 @@
       }
 
       if (!window.recaptchaVerifier) {
-        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptchan-container', { 'size': 'invisible' });
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { 'size': 'invisible' });
       }
 
       try {
