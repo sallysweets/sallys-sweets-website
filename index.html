@@ -160,54 +160,6 @@
     .hero-img-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease; }
     .hero-img-wrapper:hover img { transform: scale(1.02); }
 
-    /* December 1st Menu Drop Live Countdown Banner */
-    #christmasDropCountdownBanner {
-      max-width: 1000px;
-      margin: 2.5rem auto 1rem;
-      background: linear-gradient(135deg, var(--accent-gold), #681924);
-      color: #FAF6F2;
-      border-radius: 20px;
-      padding: 2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 10px 30px rgba(139, 38, 53, 0.22);
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-    .drop-timer-grid {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-    .drop-time-box {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 14px;
-      padding: 10px 14px;
-      min-width: 64px;
-      text-align: center;
-    }
-    .drop-time-num {
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      display: block;
-    }
-    .drop-time-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.85;
-    }
-
-    /* Holiday-locked elements hidden until Dec 1, 2026 */
-    .christmas-locked {
-      display: none !important;
-    }
-
     /* Weekly Holiday Feature Banner */
     .weekly-feature-banner {
       max-width: 1000px;
@@ -644,11 +596,6 @@
         width: 42px;
         height: 42px;
       }
-
-      .drop-timer-grid {
-        width: 100%;
-        justify-content: center;
-      }
     }
   </style>
 </head>
@@ -683,13 +630,10 @@
     </div>
   </div>
 
-  <!-- Header with Live Navbar Countdowns -->
+  <!-- Header with Live Christmas Countdown -->
   <header>
     <a href="#" class="brand-logo">Sally's Sweets</a>
     <nav>
-      <div class="nav-countdown-pill" id="navMenuCountdownPill" title="Countdown to December 1st Menu Drop">
-        🎁 Dec 1 Drop: <strong id="navDaysToMenu">0</strong>d
-      </div>
       <div class="nav-countdown-pill" title="Countdown to Christmas Day">
         🎄 Christmas: <strong id="daysToChristmas">0</strong>d
       </div>
@@ -727,35 +671,8 @@
     </div>
   </section>
 
-  <!-- LIVE COUNTDOWN BANNER TO DECEMBER 1ST CHRISTMAS MENU UNLOCK -->
-  <div id="christmasDropCountdownBanner" class="reveal-on-scroll">
-    <div>
-      <span class="weekly-badge" style="background: rgba(255,255,255,0.2);">⏳ Coming December 1st</span>
-      <h3 class="weekly-title">Christmas Menu Drop Countdown</h3>
-      <p class="weekly-desc" style="color: #F6E6E8;">Our limited-edition Christmas bakes unlock automatically right here when the timer hits zero!</p>
-    </div>
-    <div class="drop-timer-grid">
-      <div class="drop-time-box">
-        <span class="drop-time-num" id="dropDays">00</span>
-        <span class="drop-time-label">Days</span>
-      </div>
-      <div class="drop-time-box">
-        <span class="drop-time-num" id="dropHours">00</span>
-        <span class="drop-time-label">Hours</span>
-      </div>
-      <div class="drop-time-box">
-        <span class="drop-time-num" id="dropMinutes">00</span>
-        <span class="drop-time-label">Mins</span>
-      </div>
-      <div class="drop-time-box">
-        <span class="drop-time-num" id="dropSeconds">00</span>
-        <span class="drop-time-label">Secs</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- WEEKLY HOLIDAY FEATURE BANNER (Hidden until Dec 1, 2026) -->
-  <div class="weekly-feature-banner christmas-locked reveal-on-scroll">
+  <!-- WEEKLY HOLIDAY FEATURE BANNER -->
+  <div class="weekly-feature-banner reveal-on-scroll">
     <div>
       <span class="weekly-badge">🎄 Holiday Duo Feature</span>
       <h3 class="weekly-title">Oatmeal Cream Pie &amp; Hot Cocoa Cookie Duo</h3>
@@ -772,11 +689,11 @@
     <div class="menu-header">
       <span class="menu-badge">
         <span>🎄</span>
-        <span id="menuHeaderBadgeText">Pre-Order Menu • Holiday Drop Dec 1</span>
+        <span>December Holiday Drop</span>
       </span>
       <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--accent-brown); margin-bottom: 0.5rem;">Order Form Details</h2>
       <p style="color: var(--text-muted); font-size: 0.95rem;">Delivery ($2 in Gilbert, other areas negotiable by distance) or free pickup strictly Saturday/Sunday. Add items directly to your cart below!</p>
-      <div class="menu-status-pill" id="menuStatusPillText">✨ Pre-Orders Open • Christmas Menu Unlocks Dec 1</div>
+      <div class="menu-status-pill">🎄 Holiday Menu Live • Sat/Sun Pickup &amp; Gilbert Delivery</div>
     </div>
 
     <div class="menu-category-filters">
@@ -791,7 +708,7 @@
       <div class="menu-category" data-menu-cat="cookies-bars">
         <h3 class="menu-category-title">Signature Cookies &amp; Boxes</h3>
 
-        <div class="menu-item christmas-locked">
+        <div class="menu-item">
           <div class="menu-item-header">
             <span class="menu-item-name">Holiday Cookie Assortment Box (12-Pack)<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -802,7 +719,7 @@
           <p class="menu-item-desc">A gift-ready dozen featuring Spiced Oatmeal Cream Pies, Brown Butter Snickerdoodles, Hot Cocoa Marshmallow Cookies, Gingerbread Crinkles, and Brown Butter Espresso Cookies.</p>
         </div>
 
-        <div class="menu-item christmas-locked">
+        <div class="menu-item">
           <div class="menu-item-header">
             <span class="menu-item-name">Homemade Spiced Oatmeal Cream Pie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -813,7 +730,7 @@
           <p class="menu-item-desc">Two soft, chewy brown-sugar cinnamon oatmeal cookies hugging a thick layer of whipped vanilla bean marshmallow buttercream.</p>
         </div>
 
-        <div class="menu-item christmas-locked">
+        <div class="menu-item">
           <div class="menu-item-header">
             <span class="menu-item-name">Brown Butter Snickerdoodle Cookie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -824,7 +741,7 @@
           <p class="menu-item-desc">Nutty browned butter dough rolled generously in warm cinnamon sugar with soft, pillowy centers and crisp edges.</p>
         </div>
 
-        <div class="menu-item christmas-locked">
+        <div class="menu-item">
           <div class="menu-item-header">
             <span class="menu-item-name">Hot Cocoa Marshmallow Cookie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -835,7 +752,7 @@
           <p class="menu-item-desc">Rich dark cocoa cookie studded with chocolate chunks and finished with a gooey toasted marshmallow center.</p>
         </div>
 
-        <div class="menu-item christmas-locked">
+        <div class="menu-item">
           <div class="menu-item-header">
             <span class="menu-item-name">Gingerbread Molasses Crinkle Cookie<span class="holiday-tag">Holiday Drop</span></span>
             <div style="text-align: right;">
@@ -1375,31 +1292,8 @@
     };
     window.closeModal = function(modalId) { document.getElementById(modalId).style.display = 'none'; };
 
-    // --- Automatic December 1st Christmas Menu Unlock & Live Countdowns ---
-    const christmasMenuDropDate = new Date('2026-12-01T00:00:00');
+    // --- Live Christmas Countdown ---
     const christmasDayDate = new Date('2026-12-25T00:00:00');
-    let isChristmasMenuUnlocked = false;
-
-    function unlockChristmasMenu() {
-      if (isChristmasMenuUnlocked) return;
-      isChristmasMenuUnlocked = true;
-
-      document.querySelectorAll('.christmas-locked').forEach(el => {
-        el.classList.remove('christmas-locked');
-      });
-
-      const countdownBanner = document.getElementById('christmasDropCountdownBanner');
-      if (countdownBanner) countdownBanner.style.display = 'none';
-
-      const navDropPill = document.getElementById('navMenuCountdownPill');
-      if (navDropPill) navDropPill.style.display = 'none';
-
-      const badgeText = document.getElementById('menuHeaderBadgeText');
-      if (badgeText) badgeText.innerText = 'December Holiday Drop';
-
-      const statusText = document.getElementById('menuStatusPillText');
-      if (statusText) statusText.innerText = '🎄 Christmas Menu Live • Sat/Sun Pickup & Gilbert Delivery';
-    }
 
     function updateNavCountdowns() {
       const now = new Date();
@@ -1407,30 +1301,6 @@
       const daysXmas = Math.max(0, Math.floor(diffXmas / (1000 * 60 * 60 * 24)));
       const elXmas = document.getElementById('daysToChristmas');
       if (elXmas) elXmas.innerText = daysXmas;
-
-      const diffDrop = christmasMenuDropDate - now;
-      if (diffDrop <= 0) {
-        unlockChristmasMenu();
-        return;
-      }
-
-      const d = Math.floor(diffDrop / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diffDrop / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diffDrop / (1000 * 60)) % 60);
-      const s = Math.floor((diffDrop / 1000) % 60);
-
-      const navDaysEl = document.getElementById('navDaysToMenu');
-      if (navDaysEl) navDaysEl.innerText = d;
-
-      const dEl = document.getElementById('dropDays');
-      const hEl = document.getElementById('dropHours');
-      const mEl = document.getElementById('dropMinutes');
-      const sEl = document.getElementById('dropSeconds');
-
-      if (dEl) dEl.innerText = String(d).padStart(2, '0');
-      if (hEl) hEl.innerText = String(h).padStart(2, '0');
-      if (mEl) mEl.innerText = String(m).padStart(2, '0');
-      if (sEl) sEl.innerText = String(s).padStart(2, '0');
     }
 
     setInterval(updateNavCountdowns, 1000);
